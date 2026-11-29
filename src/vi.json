@@ -74,12 +74,12 @@
   "admin_alt": "Giao diện quản trị Guard Spec hiển thị luồng request",
   "bench_eyebrow": "Đo lường",
   "bench_title": "Đo thật, công bố đầy đủ, tái lập được",
-  "bench_lead": "Cả ba lớp với bộ phân loại mặc định, trên bộ đánh giá 2.176 mẫu (1.171 tấn công, 1.005 bình thường; 926 tiếng Anh, 1.250 tiếng Việt).",
+  "bench_lead": "Cả ba lớp với bộ phân loại mặc định v8g, trên bộ đánh giá 2.176 dòng (1.171 tấn công, 1.005 bình thường; 926 tiếng Anh, 1.250 tiếng Việt).",
   "stat_auc": "ROC AUC",
   "stat_tpr": "tấn công bị chặn ở ngưỡng mặc định",
   "stat_fpr": "request bình thường bị chặn nhầm",
   "stat_lat": "độ trễ trung vị của bộ phát hiện mỗi request",
-  "bench_note": "Cấu hình mặc định có model từ v0.2.1: bộ phân loại v3b và ngưỡng sàn L1, đúng dòng trong bảng Benchmarks của README mà v0.3.0 dùng. Đo ngày 04/11/2026 trên Apple M3 Max, phần ngưỡng sàn L1 đo lại ngày 07/11/2026 với cùng model và dữ liệu; độ trễ là của bộ phát hiện trong tiến trình, không phải toàn bộ vòng HTTP. Dữ liệu tiếng Việt là dữ liệu tổng hợp, và teencode bình thường vẫn bị chặn nhầm 3,5%. README liệt kê đầy đủ các số đo, giới hạn và lệnh để tái lập; <a href=\"/docs/models/benchmark/\">trang benchmark</a> (tiếng Anh) so sánh Guard Spec với các bộ phát hiện khác trên dữ liệu công khai, kể cả chỗ Guard Spec kém hơn.",
+  "bench_note": "Cấu hình mặc định có model từ v0.11.0: bộ phân loại v8g, cả ba lớp và ngưỡng sàn L1, đúng dòng in đậm trong bảng Benchmarks của README. Đo ngày 19/11/2026 trên Apple M3 Max với bộ luật của v0.10.2; độ trễ là của bộ phát hiện trong tiến trình, không phải toàn bộ vòng HTTP, và lấy theo số đo của v3b vì kiến trúc giống nhau. Bảng so sánh từng model mặc định trên cùng bộ đánh giá: v8g bắt nhiều tấn công hơn v8e và chặn nhầm nhiều hơn một chút. Trên các holdout mới, v8g chỉ chặn nhầm 0,3% prompt persona tiếng Anh (v8e 1,5–2,3%) và bắt 93% tấn công chia nhỏ qua nhiều lượt chat (v8e 67–72%). Dữ liệu tiếng Việt là dữ liệu tổng hợp. README liệt kê đầy đủ các số đo, giới hạn và lệnh để tái lập; <a href=\"/docs/models/benchmark/\">trang benchmark</a> (tiếng Anh) so sánh Guard Spec với các bộ phát hiện khác trên dữ liệu công khai, kể cả chỗ Guard Spec kém hơn.",
   "nav_new": "Có gì mới",
   "new_in": "Có gì mới trong",
   "wn_eyebrow": "Có gì mới",
@@ -109,5 +109,10 @@
   "band_hf": "Model trên Hugging Face",
   "foot_security": "Bảo mật",
   "foot_contrib": "Đóng góp",
-  "foot_credit": "© The Guard Spec Authors. Tác giả: <a href=\"https://github.com/giaplee\">@giaplee</a>."
+  "foot_credit": "© The Guard Spec Authors. Tác giả: <a href=\"https://github.com/giaplee\">@giaplee</a>.",
+  "bench_h_model": "Bộ phân loại mặc định",
+  "bench_h_tpr": "Tấn công bị chặn",
+  "bench_h_fpr": "Chặn nhầm",
+  "bench_h_vifpr": "Chặn nhầm tiếng Việt",
+  "bench_current": "hiện tại"
 }

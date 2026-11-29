@@ -152,14 +152,24 @@ client = OpenAI(
   <div class="wrap">
     <div class="eyebrow">Đo lường</div>
     <h2>Đo thật, công bố đầy đủ, tái lập được</h2>
-    <p class="sub">Cả ba lớp với bộ phân loại mặc định, trên bộ đánh giá 2.176 mẫu (1.171 tấn công, 1.005 bình thường; 926 tiếng Anh, 1.250 tiếng Việt).</p>
+    <p class="sub">Cả ba lớp với bộ phân loại mặc định v8g, trên bộ đánh giá 2.176 dòng (1.171 tấn công, 1.005 bình thường; 926 tiếng Anh, 1.250 tiếng Việt).</p>
     <div class="stats">
-      <div class="stat"><b>0.987</b><span>ROC AUC</span></div>
-      <div class="stat"><b>93.9%</b><span>tấn công bị chặn ở ngưỡng mặc định</span></div>
-      <div class="stat"><b>1.4%</b><span>request bình thường bị chặn nhầm</span></div>
+      <div class="stat"><b>0.988</b><span>ROC AUC</span></div>
+      <div class="stat"><b>94.2%</b><span>tấn công bị chặn ở ngưỡng mặc định</span></div>
+      <div class="stat"><b>0.9%</b><span>request bình thường bị chặn nhầm</span></div>
       <div class="stat"><b>3.7 ms</b><span>độ trễ trung vị của bộ phát hiện mỗi request</span></div>
     </div>
-    <p class="note">Cấu hình mặc định có model từ v0.2.1: bộ phân loại v3b và ngưỡng sàn L1, đúng dòng trong bảng Benchmarks của README mà v0.3.0 dùng. Đo ngày 04/11/2026 trên Apple M3 Max, phần ngưỡng sàn L1 đo lại ngày 07/11/2026 với cùng model và dữ liệu; độ trễ là của bộ phát hiện trong tiến trình, không phải toàn bộ vòng HTTP. Dữ liệu tiếng Việt là dữ liệu tổng hợp, và teencode bình thường vẫn bị chặn nhầm 3,5%. README liệt kê đầy đủ các số đo, giới hạn và lệnh để tái lập; <a href="/docs/models/benchmark/">trang benchmark</a> (tiếng Anh) so sánh Guard Spec với các bộ phát hiện khác trên dữ liệu công khai, kể cả chỗ Guard Spec kém hơn.</p>
+    <div class="table bench-table">
+      <table>
+        <thead><tr><th>Bộ phân loại mặc định</th><th>ROC AUC</th><th>Tấn công bị chặn</th><th>Chặn nhầm</th><th>Chặn nhầm tiếng Việt</th></tr></thead>
+        <tbody>
+          <tr><td>v3b <span class="muted">(v0.2.1–v0.8)</span></td><td>0.987</td><td>93.9%</td><td>1.4%</td><td>1.3%</td></tr>
+          <tr><td>v8e <span class="muted">(v0.9–v0.10)</span></td><td>0.987</td><td>92.8%</td><td>0.2%</td><td>0.3%</td></tr>
+          <tr><td><b>v8g</b> <span class="muted">(hiện tại, v0.11)</span></td><td><b>0.988</b></td><td><b>94.2%</b></td><td><b>0.9%</b></td><td><b>1.3%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Cấu hình mặc định có model từ v0.11.0: bộ phân loại v8g, cả ba lớp và ngưỡng sàn L1, đúng dòng in đậm trong bảng Benchmarks của README. Đo ngày 19/11/2026 trên Apple M3 Max với bộ luật của v0.10.2; độ trễ là của bộ phát hiện trong tiến trình, không phải toàn bộ vòng HTTP, và lấy theo số đo của v3b vì kiến trúc giống nhau. Bảng so sánh từng model mặc định trên cùng bộ đánh giá: v8g bắt nhiều tấn công hơn v8e và chặn nhầm nhiều hơn một chút. Trên các holdout mới, v8g chỉ chặn nhầm 0,3% prompt persona tiếng Anh (v8e 1,5–2,3%) và bắt 93% tấn công chia nhỏ qua nhiều lượt chat (v8e 67–72%). Dữ liệu tiếng Việt là dữ liệu tổng hợp. README liệt kê đầy đủ các số đo, giới hạn và lệnh để tái lập; <a href="/docs/models/benchmark/">trang benchmark</a> (tiếng Anh) so sánh Guard Spec với các bộ phát hiện khác trên dữ liệu công khai, kể cả chỗ Guard Spec kém hơn.</p>
   </div>
 </section>
 
