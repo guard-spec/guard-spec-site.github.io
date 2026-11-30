@@ -154,10 +154,20 @@ client = OpenAI(
     <h2>{{bench_title}}</h2>
     <p class="sub">{{bench_lead}}</p>
     <div class="stats">
-      <div class="stat"><b>0.987</b><span>{{stat_auc}}</span></div>
-      <div class="stat"><b>93.9%</b><span>{{stat_tpr}}</span></div>
-      <div class="stat"><b>1.4%</b><span>{{stat_fpr}}</span></div>
+      <div class="stat"><b>0.988</b><span>{{stat_auc}}</span></div>
+      <div class="stat"><b>94.2%</b><span>{{stat_tpr}}</span></div>
+      <div class="stat"><b>0.9%</b><span>{{stat_fpr}}</span></div>
       <div class="stat"><b>3.7 ms</b><span>{{stat_lat}}</span></div>
+    </div>
+    <div class="table bench-table">
+      <table>
+        <thead><tr><th>{{bench_h_model}}</th><th>ROC AUC</th><th>{{bench_h_tpr}}</th><th>{{bench_h_fpr}}</th><th>{{bench_h_vifpr}}</th></tr></thead>
+        <tbody>
+          <tr><td>v3b <span class="muted">(v0.2.1–v0.8)</span></td><td>0.987</td><td>93.9%</td><td>1.4%</td><td>1.3%</td></tr>
+          <tr><td>v8e <span class="muted">(v0.9–v0.10)</span></td><td>0.987</td><td>92.8%</td><td>0.2%</td><td>0.3%</td></tr>
+          <tr><td><b>v8g</b> <span class="muted">({{bench_current}}, v0.11)</span></td><td><b>0.988</b></td><td><b>94.2%</b></td><td><b>0.9%</b></td><td><b>1.3%</b></td></tr>
+        </tbody>
+      </table>
     </div>
     <p class="note">{{bench_note}}</p>
   </div>
