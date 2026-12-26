@@ -83,7 +83,7 @@ repository root) and the
 </tbody>
 </table></div>
 <p>Before 1.0, a minor version can change the schema and the configuration:
-read the <a href="https://github.com/guard-spec/guard-spec/blob/dcdee41288af4dacb0764830a796533f50e9047f/CHANGELOG.md">CHANGELOG</a> for every version you skip.</p>
+read the <a href="https://github.com/guard-spec/guard-spec/blob/9114de0a375a4e393583089c3e6bacf806aaaa8f/CHANGELOG.md">CHANGELOG</a> for every version you skip.</p>
 <h2 id="backups">Backups<a class="anchor" href="#backups" aria-hidden="true">#</a></h2>
 <p><code>scripts/backup.sh</code> saves what a restore needs, while the stack runs:</p>
 <pre><code class="language-bash">scripts/backup.sh                                                     # quick start
@@ -170,6 +170,8 @@ pulls it before the gateway starts (with <code>DETECTOR_REQUIRE_ML=true</code>, 
 production default, a failed pull stops <code>up</code> before the new gateway
 starts). With <code>L2_MODEL</code> / <code>L3_MODEL</code> pinned, the gateway
 keeps the pinned version.</li>
+<li><strong>v0.11.2 is a security and dependency patch</strong> (Chainguard base images with glibc 2.44-r38, postgres
+17.12-alpine in compose and the Helm <code>dbRoles</code> job). No migration and no configuration change.</li>
 <li><strong>v0.11.1 is a security patch</strong> (Go 1.26.12, golang.org/x/net v0.64.0, patched glibc in the gateway image). No
 migration and no configuration change.</li>
 <li><strong>v0.11.0 changes the recommended classifier from v8e to v8g.</strong><ul>
@@ -221,7 +223,7 @@ also fails on warnings, <code>-json</code> for scripts). See
 </ul>
 <h3 id="migration-notes">Migration notes<a class="anchor" href="#migration-notes" aria-hidden="true">#</a></h3>
 <p>What a release's migrations do beyond adding tables, and what to check
-after them. The <a href="https://github.com/guard-spec/guard-spec/blob/dcdee41288af4dacb0764830a796533f50e9047f/CHANGELOG.md">CHANGELOG</a> has the full upgrade notes of
+after them. The <a href="https://github.com/guard-spec/guard-spec/blob/9114de0a375a4e393583089c3e6bacf806aaaa8f/CHANGELOG.md">CHANGELOG</a> has the full upgrade notes of
 every version.</p>
 <ul>
 <li><strong>026 (policy versions).</strong> Adds <code>policies.log_only</code> and <code>policy_versions</code>,
@@ -318,7 +320,7 @@ again.</li>
 <code>DETECTOR_REQUIRE_ML=true</code> a missing model stops it at start, by design.</li>
 </ul>
 
-    <p class="doc-source">Source: <a href="https://github.com/guard-spec/guard-spec/blob/dcdee41288af4dacb0764830a796533f50e9047f/docs/upgrade.md">docs/upgrade.md</a> @ <code>dcdee41288af</code></p>
+    <p class="doc-source">Source: <a href="https://github.com/guard-spec/guard-spec/blob/9114de0a375a4e393583089c3e6bacf806aaaa8f/docs/upgrade.md">docs/upgrade.md</a> @ <code>9114de0a375a</code></p>
   </main>
 </div>
 

@@ -53,7 +53,7 @@ providers.</strong> Community-tested: not yet. If you run Guard Spec on one of
 them, please open an
 <a href="https://github.com/guard-spec/guard-spec/issues/new/choose">issue</a> or a pull
 request with what worked and what did not; contributions are welcome. See
-<a href="https://github.com/guard-spec/guard-spec/blob/dcdee41288af4dacb0764830a796533f50e9047f/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+<a href="https://github.com/guard-spec/guard-spec/blob/9114de0a375a4e393583089c3e6bacf806aaaa8f/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
 </blockquote>
 <p>The compose files and CI use PostgreSQL 17; older versions have not been
 tested. Any provider should work if it gives you the roles and extensions
@@ -211,7 +211,7 @@ run this again to rotate it):</p>
 docker run --rm -e PGHOST=&quot;$DB_HOST&quot; -e PGUSER=&quot;$OWNER&quot; -e PGDATABASE=guardspec \
   -e PGPASSWORD -e PGSSLMODE=verify-full -e GUARDSPEC_APP_PASSWORD \
   -v &quot;$PWD/deploy/postgres/set-app-password.sh:/set-app-password.sh:ro&quot; \
-  postgres:17.11-alpine sh /set-app-password.sh
+  postgres:17.12-alpine sh /set-app-password.sh
 # guardspec_app password set
 </code></pre>
 <p><code>set-app-password.sh</code> refuses weak or default passwords (also for the owner,
@@ -219,7 +219,7 @@ in <code>PGPASSWORD</code>). Run both steps again on every upgrade, before the n
 images start (<a href="/docs/upgrade/">docs/upgrade.md</a>); the migrate tool applies only
 what is new.</p>
 <h2 id="the-production-compose-without-its-database">The production compose without its database<a class="anchor" href="#the-production-compose-without-its-database" aria-hidden="true">#</a></h2>
-<p><a href="https://github.com/guard-spec/guard-spec/blob/dcdee41288af4dacb0764830a796533f50e9047f/deploy/compose/production/managed-postgres.yml"><code>deploy/compose/production/managed-postgres.yml</code></a>
+<p><a href="https://github.com/guard-spec/guard-spec/blob/9114de0a375a4e393583089c3e6bacf806aaaa8f/deploy/compose/production/managed-postgres.yml"><code>deploy/compose/production/managed-postgres.yml</code></a>
 moves the <code>postgres</code>, <code>migrate</code> and <code>db-roles</code> services behind a profile and
 points the gateway and control plane at <code>DATABASE_URL</code>:</p>
 <pre><code class="language-bash">cd deploy/compose/production
@@ -235,14 +235,14 @@ out; the database must accept connections from the host's address
 here. Use the provider's automated backups and point-in-time recovery, and
 keep <code>.env</code> (<code>MFA_ENC_KEY</code> above all: the 2FA secrets in the database are
 encrypted with it) with the same care. A logical dump as well:</p>
-<pre><code class="language-bash">docker run --rm -e PGPASSWORD postgres:17.11-alpine \
+<pre><code class="language-bash">docker run --rm -e PGPASSWORD postgres:17.12-alpine \
   pg_dump -Fc &quot;postgres://$OWNER@$DB_HOST:5432/guardspec?$PARAMS&quot; &gt; guardspec.dump
 </code></pre>
 <p>Restoring a snapshot into a new instance brings the roles with it; restoring
 a dump does not (create <code>guardspec_app</code> first, as above, then run
 <code>set-app-password.sh</code>).</p>
 
-    <p class="doc-source">Source: <a href="https://github.com/guard-spec/guard-spec/blob/dcdee41288af4dacb0764830a796533f50e9047f/docs/managed-postgres.md">docs/managed-postgres.md</a> @ <code>dcdee41288af</code></p>
+    <p class="doc-source">Source: <a href="https://github.com/guard-spec/guard-spec/blob/9114de0a375a4e393583089c3e6bacf806aaaa8f/docs/managed-postgres.md">docs/managed-postgres.md</a> @ <code>9114de0a375a</code></p>
   </main>
 </div>
 
