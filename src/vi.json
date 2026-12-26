@@ -11,6 +11,7 @@
   "hero_lead": "Guard Spec là gateway đặt giữa ứng dụng của bạn và mọi API tương thích OpenAI. Nó kiểm tra prompt, tài liệu truy xuất, kết quả tool và MCP tool ở chiều vào, và câu trả lời của model ở chiều ra. Prompt không bao giờ rời khỏi hạ tầng của bạn.",
   "cta_start": "Bắt đầu ngay",
   "cta_github": "Xem trên GitHub",
+  "cta_demo": "Thử ngay trên trình duyệt",
   "badge_status": "v0.1 · trước 1.0",
   "code_was": "trước đây là https://api.openai.com/v1",
   "code_same": "phần còn lại của code giữ nguyên",

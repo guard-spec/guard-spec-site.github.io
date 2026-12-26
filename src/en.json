@@ -11,6 +11,7 @@
   "hero_lead": "Guard Spec is a gateway between your apps and any OpenAI-compatible API. It checks prompts, retrieved documents, tool results and MCP tools on the way in, and the model's answer on the way out. Prompts never leave your network.",
   "cta_start": "Get started",
   "cta_github": "View on GitHub",
+  "cta_demo": "Try it in your browser",
   "badge_status": "v0.1 · pre-1.0",
   "code_was": "was https://api.openai.com/v1",
   "code_same": "the rest of your code stays the same",

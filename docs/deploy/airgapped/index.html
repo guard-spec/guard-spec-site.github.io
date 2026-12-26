@@ -92,7 +92,7 @@ kind e2e. Reports are welcome, see <a href="/docs/deploy/">docs/deploy/README.md
 </tr>
 <tr>
   <td>Postgres client</td>
-  <td><code>postgres:17.11-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b</code></td>
+  <td><code>postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325</code></td>
   <td><code>dbRoles.enabled</code></td>
 </tr>
 <tr>
@@ -117,7 +117,7 @@ and carry an SPDX SBOM and SLSA provenance as BuildKit attestations inside
 the image index (<a href="/docs/security/policy/">SECURITY.md</a>). The two third-party images
 are not ours: pin them by digest, as above.</p>
 <h2 id="2-on-the-connected-side">2. On the connected side<a class="anchor" href="#2-on-the-connected-side" aria-hidden="true">#</a></h2>
-<pre><code class="language-bash">V=0.11.1
+<pre><code class="language-bash">V=0.11.2
 ID='^https://github.com/guard-spec/guard-spec/'
 ISSUER=https://token.actions.githubusercontent.com
 
@@ -133,7 +133,7 @@ for img in guard-spec-gateway guard-spec-control-plane; do   # + guard-spec-gate
 done
 # Third-party images: every platform, digest unchanged.
 skopeo copy --all docker://migrate/migrate:v4.20.1@sha256:76cc2074cb6642631f34a898ced71e6aeaa6b1a4d78c4daa743275a22e0c5be7 oci:out/migrate:v4.20.1
-skopeo copy --all docker://postgres:17.11-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b oci:out/postgres:17.11-alpine
+skopeo copy --all docker://postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 oci:out/postgres:17.12-alpine
 
 # Models: the recommended versions, every file checked against the manifest
 # (the release archive's models tool has the release's manifest built in;
@@ -163,7 +163,7 @@ for img in guard-spec-gateway guard-spec-control-plane; do
     --certificate-identity-regexp &quot;$ID&quot; --certificate-oidc-issuer &quot;$ISSUER&quot;
 done
 skopeo copy --all oci:out/migrate:v4.20.1 docker://$REG/migrate:v4.20.1
-skopeo copy --all oci:out/postgres:17.11-alpine docker://$REG/postgres:17.11-alpine
+skopeo copy --all oci:out/postgres:17.12-alpine docker://$REG/postgres:17.12-alpine
 
 # The SBOM and provenance stay readable from the mirror:
 docker buildx imagetools inspect &quot;$REG/guard-spec-gateway:$V&quot; --format '{{json .Provenance}}' | head
@@ -191,11 +191,11 @@ imagePullSecrets:
 gateway:
   image:
     repository: registry.internal/guard-spec/guard-spec-gateway
-    tag: &quot;0.11.1&quot;          # or &quot;0.11.1@sha256:&lt;index digest&gt;&quot; to pin the digest
+    tag: &quot;0.11.2&quot;          # or &quot;0.11.2@sha256:&lt;index digest&gt;&quot; to pin the digest
 controlPlane:
   image:
     repository: registry.internal/guard-spec/guard-spec-control-plane
-    tag: &quot;0.11.1&quot;
+    tag: &quot;0.11.2&quot;
 migrations:
   enabled: true
   image:
@@ -207,7 +207,7 @@ dbRoles:
   enabled: true
   image:
     repository: registry.internal/guard-spec/postgres
-    tag: 17.11-alpine
+    tag: 17.12-alpine
 models:
   persistence:
     enabled: false       # each pod pulls into its own emptyDir; or keep a claim
@@ -226,7 +226,7 @@ networkPolicy:
 <p>With gateway-full instead: <code>gateway.image.repository=.../guard-spec-gateway-full</code>,
 <code>models.persistence.enabled=false</code> and no <code>models.pull</code>.</p>
 <p>Then, as in the README (&quot;Kubernetes&quot;):</p>
-<pre><code class="language-bash">helm install gs ./guard-spec-0.11.1.tgz -n guard-spec -f values-airgapped.yaml
+<pre><code class="language-bash">helm install gs ./guard-spec-0.11.2.tgz -n guard-spec -f values-airgapped.yaml
 kubectl -n guard-spec exec deploy/gs-guard-spec-gateway -c gateway -- ./doctor
 </code></pre>
 <p><code>doctor</code> (in the images from 0.2.0) checks the database and migration version, the model files against
@@ -303,7 +303,7 @@ Manager or Azure Key Vault with Workload Identity); the <code>ExternalSecret</co
 stays the same.</li>
 </ul>
 
-    <p class="doc-source">Source: <a href="https://github.com/guard-spec/guard-spec/blob/dcdee41288af4dacb0764830a796533f50e9047f/docs/airgapped.md">docs/airgapped.md</a> @ <code>dcdee41288af</code></p>
+    <p class="doc-source">Source: <a href="https://github.com/guard-spec/guard-spec/blob/9114de0a375a4e393583089c3e6bacf806aaaa8f/docs/airgapped.md">docs/airgapped.md</a> @ <code>9114de0a375a</code></p>
   </main>
 </div>
 
